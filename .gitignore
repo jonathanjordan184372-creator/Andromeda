@@ -1,0 +1,8 @@
+# Nunca publicar: segredos, bases e logs do servidor
+data/
+var/
+logs/
+*.mmdb
+.env
+.env.*
+vendor/

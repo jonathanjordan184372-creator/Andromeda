@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="seta" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff"/>
+  <text x="450" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a202c">Visão geral: onde fica cada peça</text>
+
+  <rect x="30" y="60" width="150" height="60" rx="8" fill="#edf2f7" stroke="#4a5568"/>
+  <text x="105" y="85" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a202c">Internet</text>
+  <text x="105" y="105" text-anchor="middle" font-size="12" fill="#4a5568">visitantes e bots</text>
+
+  <rect x="230" y="60" width="170" height="60" rx="8" fill="#edf2f7" stroke="#4a5568"/>
+  <text x="315" y="85" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a202c">Nginx</text>
+  <text x="315" y="105" text-anchor="middle" font-size="12" fill="#4a5568">limites e arquivos ocultos</text>
+
+  <rect x="450" y="60" width="170" height="60" rx="8" fill="#edf2f7" stroke="#4a5568"/>
+  <text x="535" y="85" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a202c">PHP-FPM</text>
+  <text x="535" y="105" text-anchor="middle" font-size="12" fill="#4a5568">workers do PHP</text>
+
+  <rect x="670" y="60" width="200" height="60" rx="8" fill="#e6fffa" stroke="#2c7a7b"/>
+  <text x="770" y="85" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a202c">Front controller</text>
+  <text x="770" y="105" text-anchor="middle" font-size="12" fill="#4a5568">public/index.php</text>
+
+  <line x1="180" y1="90" x2="228" y2="90" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+  <line x1="400" y1="90" x2="448" y2="90" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+  <line x1="620" y1="90" x2="668" y2="90" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+  <line x1="770" y1="120" x2="770" y2="178" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+
+  <rect x="40" y="180" width="820" height="190" rx="10" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2"/>
+  <text x="60" y="206" font-size="15" font-weight="bold" fill="#2b6cb0">Firewall (src/Security/): camadas em ordem</text>
+
+  <rect x="70" y="220" width="255" height="62" rx="6" fill="#ffffff" stroke="#2b6cb0"/>
+  <text x="197" y="244" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">1. Listas de IP</text>
+  <text x="197" y="264" text-anchor="middle" font-size="12" fill="#4a5568">CIDR: whitelist e blacklist</text>
+
+  <rect x="345" y="220" width="255" height="62" rx="6" fill="#ffffff" stroke="#2b6cb0"/>
+  <text x="472" y="244" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">2. Rate limit</text>
+  <text x="472" y="264" text-anchor="middle" font-size="12" fill="#4a5568">por IP e por rota</text>
+
+  <rect x="620" y="220" width="255" height="62" rx="6" fill="#ffffff" stroke="#2b6cb0"/>
+  <text x="747" y="244" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">3. Sanidade HTTP</text>
+  <text x="747" y="264" text-anchor="middle" font-size="12" fill="#4a5568">método, Host, tamanho do corpo</text>
+
+  <rect x="70" y="300" width="255" height="62" rx="6" fill="#ffffff" stroke="#2b6cb0"/>
+  <text x="197" y="324" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">4. Payload</text>
+  <text x="197" y="344" text-anchor="middle" font-size="12" fill="#4a5568">decodificação em camadas</text>
+
+  <rect x="345" y="300" width="255" height="62" rx="6" fill="#ffffff" stroke="#2b6cb0"/>
+  <text x="472" y="324" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">5. Iscas (Decoy)</text>
+  <text x="472" y="344" text-anchor="middle" font-size="12" fill="#4a5568">rotas e arquivos falsos</text>
+
+  <rect x="620" y="300" width="255" height="62" rx="6" fill="#ffffff" stroke="#2b6cb0"/>
+  <text x="747" y="324" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">6. Acesso ao painel</text>
+  <text x="747" y="344" text-anchor="middle" font-size="12" fill="#4a5568">IP admin, senha e TOTP</text>
+
+  <line x1="135" y1="370" x2="135" y2="428" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+  <line x1="355" y1="370" x2="355" y2="428" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+  <line x1="575" y1="370" x2="575" y2="428" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+  <line x1="780" y1="370" x2="780" y2="428" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+
+  <rect x="40" y="430" width="190" height="80" rx="8" fill="#fffaf0" stroke="#b7791f"/>
+  <text x="135" y="460" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">StateStore</text>
+  <text x="135" y="482" text-anchor="middle" font-size="12" fill="#4a5568">contadores em var/</text>
+
+  <rect x="260" y="430" width="190" height="80" rx="8" fill="#fffaf0" stroke="#b7791f"/>
+  <text x="355" y="460" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">Logger e Alerter</text>
+  <text x="355" y="482" text-anchor="middle" font-size="12" fill="#4a5568">log JSON, e-mail, Slack</text>
+
+  <rect x="480" y="430" width="190" height="80" rx="8" fill="#fffaf0" stroke="#b7791f"/>
+  <text x="575" y="460" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">Dashboard /_security</text>
+  <text x="575" y="482" text-anchor="middle" font-size="12" fill="#4a5568">KPIs, mapa, eventos</text>
+
+  <rect x="700" y="430" width="160" height="80" rx="8" fill="#fffaf0" stroke="#b7791f"/>
+  <text x="780" y="460" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">Isolamento</text>
+  <text x="780" y="482" text-anchor="middle" font-size="12" fill="#4a5568">script root com sudo</text>
+
+  <text x="450" y="544" text-anchor="middle" font-size="12" fill="#4a5568">Cada peça tem arquivo próprio em src/Security/. Detalhes em docs/ARQUITETURA.md.</text>
+</svg>

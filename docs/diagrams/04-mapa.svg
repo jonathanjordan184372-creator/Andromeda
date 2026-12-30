@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 410" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="seta" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect width="900" height="410" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a202c">Do IP ao ponto no mapa</text>
+
+  <rect x="10" y="55" width="148" height="86" rx="8" fill="#edf2f7" stroke="#4a5568"/>
+  <text x="84" y="79" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">IP do evento</text>
+  <text x="84" y="99" text-anchor="middle" font-size="12" fill="#4a5568">203.0.113.7</text>
+
+  <rect x="190" y="55" width="148" height="86" rx="8" fill="#e6fffa" stroke="#2c7a7b"/>
+  <text x="264" y="79" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">GeoResolver</text>
+  <text x="264" y="99" text-anchor="middle" font-size="12" fill="#4a5568">país e cidade</text>
+  <text x="264" y="113" text-anchor="middle" font-size="12" fill="#4a5568">lat e lon; origem</text>
+
+  <rect x="370" y="55" width="148" height="86" rx="8" fill="#fffaf0" stroke="#b7791f"/>
+  <text x="444" y="79" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">Agregação</text>
+  <text x="444" y="99" text-anchor="middle" font-size="12" fill="#4a5568">arredonda ao grau</text>
+  <text x="444" y="113" text-anchor="middle" font-size="12" fill="#4a5568">conta por região</text>
+
+  <rect x="550" y="55" width="148" height="86" rx="8" fill="#ebf8ff" stroke="#2b6cb0"/>
+  <text x="624" y="79" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">Projeção</text>
+  <text x="624" y="99" text-anchor="middle" font-size="12" fill="#4a5568">x = (lon+180)/360·W</text>
+  <text x="624" y="113" text-anchor="middle" font-size="12" fill="#4a5568">y = (90−lat)/180·H</text>
+
+  <rect x="730" y="55" width="148" height="86" rx="8" fill="#c6f6d5" stroke="#2f855a"/>
+  <text x="804" y="79" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">SVG</text>
+  <text x="804" y="99" text-anchor="middle" font-size="12" fill="#4a5568">círculo por região</text>
+  <text x="804" y="113" text-anchor="middle" font-size="12" fill="#4a5568">raio pela contagem</text>
+
+  <line x1="158" y1="98" x2="188" y2="98" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+  <line x1="338" y1="98" x2="368" y2="98" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+  <line x1="518" y1="98" x2="548" y2="98" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+  <line x1="698" y1="98" x2="728" y2="98" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+
+  <rect x="40" y="170" width="820" height="205" rx="10" fill="#f7fafc" stroke="#a0aec0"/>
+  <text x="60" y="198" font-size="15" font-weight="bold" fill="#2d3748">Exemplo: um IP de Manaus (lat −3,119; lon −60,022)</text>
+  <text x="60" y="228" font-size="14" fill="#1a202c">1. O GeoResolver devolve lat −3,119 e lon −60,022.</text>
+  <text x="60" y="254" font-size="14" fill="#1a202c">2. A agregação arredonda para lat −3 e lon −60: mostra a região, não a casa.</text>
+  <text x="60" y="280" font-size="14" fill="#1a202c">3. x = (−60 + 180) / 360 × 960 = 320</text>
+  <text x="60" y="306" font-size="14" fill="#1a202c">4. y = (90 − (−3)) / 180 × 480 = 248</text>
+  <text x="60" y="332" font-size="14" fill="#1a202c">5. Um círculo em (320, 248); o raio cresce com o log da contagem.</text>
+
+  <text x="40" y="398" font-size="12" fill="#4a5568">Pontos sem coordenadas (IP privado ou não encontrado) não entram no mapa.</text>
+</svg>
