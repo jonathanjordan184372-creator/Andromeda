@@ -1,5 +1,7 @@
 # Andromeda
 
+![Andromeda: firewall PHP em camadas](docs/img/banner.svg)
+
 ## Firewall PHP — versão 4
 
 Extensão da versão 3 (`src/Security/`). Para uso **somente em sistemas seus** ou com autorização escrita do dono.
@@ -12,6 +14,14 @@ Extensão da versão 3 (`src/Security/`). Para uso **somente em sistemas seus** 
 - **Atraso limitado** (`Slots`): varredores ficam presos até 0,8 s, com no máximo N atrasos ao mesmo tempo, para não esgotar o PHP-FPM.
 
 Explicação das peças e diagramas: [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
+
+### Como fica montado
+
+![Árvore de arquivos e processos](docs/img/instalado.svg)
+
+Painel de exemplo (dados fictícios):
+
+![Painel de segurança](docs/img/dashboard-mockup.svg)
 
 ## Instalação
 

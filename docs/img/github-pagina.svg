@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 920" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <linearGradient id="capa" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#1a2a4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="920" fill="#ffffff"/>
+
+  <!-- barra superior do GitHub -->
+  <rect x="0" y="0" width="1200" height="56" fill="#24292f"/>
+  <text x="24" y="36" font-size="20" font-weight="bold" fill="#ffffff">GitHub</text>
+  <text x="140" y="36" font-size="16" fill="#ffffff">jonathanjordan184372-creator / Andromeda</text>
+  <rect x="1080" y="16" width="76" height="24" rx="12" fill="#1f6feb"/>
+  <text x="1118" y="33" text-anchor="middle" font-size="13" fill="#ffffff">Public</text>
+
+  <!-- abas -->
+  <rect x="0" y="56" width="1200" height="44" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="24" y="84" font-size="14" font-weight="bold" fill="#24292f">Code</text>
+  <line x1="18" y1="98" x2="66" y2="98" stroke="#fd8c73" stroke-width="3"/>
+  <text x="120" y="84" font-size="14" fill="#57606a">Issues</text>
+  <text x="200" y="84" font-size="14" fill="#57606a">Pull requests</text>
+  <text x="334" y="84" font-size="14" fill="#57606a">Actions</text>
+
+  <!-- barra de commit -->
+  <rect x="24" y="116" width="796" height="40" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="40" y="141" font-size="13" font-weight="bold" fill="#24292f">Adiciona firewall PHP v4: iscas, mapa de origem e documentação com diagramas</text>
+  <text x="806" y="141" text-anchor="end" font-size="12" fill="#57606a">f3160ea · agora</text>
+
+  <!-- lista de arquivos -->
+  <g font-size="14">
+    <rect x="48" y="170" width="12" height="10" fill="#54aeff"/>
+    <text x="72" y="180" fill="#0969da">bin</text>
+    <text x="300" y="180" font-size="13" fill="#57606a">Adiciona firewall PHP v4</text>
+    <text x="820" y="180" text-anchor="end" font-size="13" fill="#57606a">agora</text>
+    <line x1="24" y1="192" x2="820" y2="192" stroke="#eaeef2"/>
+
+    <rect x="48" y="204" width="12" height="10" fill="#54aeff"/>
+    <text x="72" y="214" fill="#0969da">docs</text>
+    <text x="300" y="214" font-size="13" fill="#57606a">Adiciona documentação e diagramas</text>
+    <text x="820" y="214" text-anchor="end" font-size="13" fill="#57606a">agora</text>
+    <line x1="24" y1="226" x2="820" y2="226" stroke="#eaeef2"/>
+
+    <rect x="48" y="238" width="12" height="10" fill="#54aeff"/>
+    <text x="72" y="248" fill="#0969da">src</text>
+    <text x="300" y="248" font-size="13" fill="#57606a">Adiciona firewall PHP v4</text>
+    <text x="820" y="248" text-anchor="end" font-size="13" fill="#57606a">agora</text>
+    <line x1="24" y1="260" x2="820" y2="260" stroke="#eaeef2"/>
+
+    <rect x="48" y="272" width="10" height="12" fill="#8c959f"/>
+    <text x="72" y="282" fill="#24292f">.gitignore</text>
+    <text x="300" y="282" font-size="13" fill="#57606a">Adiciona firewall PHP v4</text>
+    <text x="820" y="282" text-anchor="end" font-size="13" fill="#57606a">agora</text>
+    <line x1="24" y1="294" x2="820" y2="294" stroke="#eaeef2"/>
+
+    <rect x="48" y="306" width="10" height="12" fill="#8c959f"/>
+    <text x="72" y="316" fill="#24292f">README.md</text>
+    <text x="300" y="316" font-size="13" fill="#57606a">Adiciona ilustrações ao README</text>
+    <text x="820" y="316" text-anchor="end" font-size="13" fill="#57606a">agora</text>
+  </g>
+
+  <!-- cabeçalho do README -->
+  <rect x="24" y="340" width="796" height="36" fill="#f6f8fa" stroke="#d0d7de" rx="6"/>
+  <text x="40" y="363" font-size="14" font-weight="bold" fill="#24292f">README.md</text>
+
+  <!-- README renderizado -->
+  <rect x="24" y="376" width="796" height="520" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="48" y="420" font-size="32" font-weight="bold" fill="#24292f">Andromeda</text>
+  <line x1="48" y1="432" x2="796" y2="432" stroke="#d8dee4"/>
+
+  <!-- faixa de capa (docs/img/banner.svg, reduzida) -->
+  <rect x="48" y="448" width="748" height="150" rx="6" fill="url(#capa)"/>
+  <text x="72" y="500" font-size="40" font-weight="bold" fill="#ffffff">Andromeda</text>
+  <text x="74" y="530" font-size="15" fill="#bee3f8">Firewall PHP em camadas, com iscas, mapa de origem e painel</text>
+  <rect x="74" y="548" width="78" height="22" rx="11" fill="#2b6cb0"/>
+  <text x="113" y="563" text-anchor="middle" font-size="11" fill="#ffffff">PHP 8.0+</text>
+  <rect x="160" y="548" width="120" height="22" rx="11" fill="#2b6cb0"/>
+  <text x="220" y="563" text-anchor="middle" font-size="11" fill="#ffffff">Camadas em ordem</text>
+  <circle cx="700" cy="524" r="40" fill="none" stroke="#63b3ed" stroke-width="2"/>
+  <circle cx="700" cy="524" r="22" fill="#1e3a6e" stroke="#63b3ed"/>
+  <text x="48" y="616" font-size="12" fill="#57606a">docs/img/banner.svg</text>
+
+  <!-- texto e seções -->
+  <text x="48" y="652" font-size="24" font-weight="bold" fill="#24292f">Firewall PHP — versão 4</text>
+  <line x1="48" y1="662" x2="796" y2="662" stroke="#d8dee4"/>
+  <rect x="48" y="678" width="700" height="10" fill="#d0d7de"/>
+  <rect x="48" y="696" width="640" height="10" fill="#d0d7de"/>
+  <rect x="48" y="714" width="680" height="10" fill="#d0d7de"/>
+
+  <text x="48" y="758" font-size="24" font-weight="bold" fill="#24292f">Como fica montado</text>
+  <line x1="48" y1="768" x2="796" y2="768" stroke="#d8dee4"/>
+  <rect x="48" y="782" width="360" height="90" rx="6" fill="#0f1720"/>
+  <rect x="62" y="794" width="78" height="30" rx="4" fill="#16233a"/>
+  <rect x="150" y="794" width="78" height="30" rx="4" fill="#16233a"/>
+  <rect x="238" y="794" width="78" height="30" rx="4" fill="#16233a"/>
+  <rect x="326" y="794" width="66" height="30" rx="4" fill="#16233a"/>
+  <rect x="62" y="834" width="330" height="28" rx="4" fill="#16233a"/>
+  <text x="48" y="892" font-size="12" fill="#57606a">docs/img/dashboard-mockup.svg</text>
+
+  <!-- barra lateral "Sobre" -->
+  <text x="850" y="140" font-size="16" font-weight="bold" fill="#24292f">Sobre</text>
+  <text x="850" y="164" font-size="13" fill="#57606a">Firewall PHP em camadas, com iscas,</text>
+  <text x="850" y="182" font-size="13" fill="#57606a">mapa de origem e painel.</text>
+  <rect x="850" y="200" width="44" height="22" rx="11" fill="#ddf4ff"/>
+  <text x="872" y="215" text-anchor="middle" font-size="12" fill="#0969da">php</text>
+  <rect x="902" y="200" width="72" height="22" rx="11" fill="#ddf4ff"/>
+  <text x="938" y="215" text-anchor="middle" font-size="12" fill="#0969da">security</text>
+  <rect x="982" y="200" width="74" height="22" rx="11" fill="#ddf4ff"/>
+  <text x="1019" y="215" text-anchor="middle" font-size="12" fill="#0969da">firewall</text>
+  <rect x="1064" y="200" width="80" height="22" rx="11" fill="#ddf4ff"/>
+  <text x="1104" y="215" text-anchor="middle" font-size="12" fill="#0969da">honeypot</text>
+  <rect x="850" y="230" width="58" height="22" rx="11" fill="#ddf4ff"/>
+  <text x="879" y="245" text-anchor="middle" font-size="12" fill="#0969da">geoip</text>
+
+  <text x="850" y="290" font-size="14" font-weight="bold" fill="#24292f">Releases</text>
+  <text x="850" y="310" font-size="13" fill="#57606a">Nenhuma publicada</text>
+
+  <text x="850" y="350" font-size="14" font-weight="bold" fill="#24292f">Linguagens</text>
+  <rect x="850" y="362" width="326" height="8" rx="4" fill="#4F5D95"/>
+  <text x="850" y="388" font-size="12" fill="#57606a">PHP 100%</text>
+
+  <text x="24" y="912" font-size="12" fill="#57606a">Mockup do layout da página do repositório. Os blocos cinza são texto de exemplo.</text>
+</svg>

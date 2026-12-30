@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="seta" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="#ffffff"/>
+  <text x="600" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a202c">Como o projeto fica montado no servidor</text>
+
+  <!-- painel esquerdo: árvore de arquivos -->
+  <rect x="24" y="60" width="560" height="600" rx="10" fill="#f7fafc" stroke="#cbd5e0"/>
+  <text x="44" y="86" font-size="16" font-weight="bold" fill="#1a202c">Árvore de arquivos no servidor</text>
+  <g xml:space="preserve" font-family="Courier New, monospace" font-size="14" fill="#1a202c">
+    <text x="44" y="116">/var/www/andromeda/</text>
+    <text x="44" y="137">├── public/</text>
+    <text x="44" y="158">│   └── index.php            front controller</text>
+    <text x="44" y="179">├── src/Security/</text>
+    <text x="44" y="200">│   ├── Firewall.php          camadas (v2)</text>
+    <text x="44" y="221">│   ├── Network.php           CIDR (v2)</text>
+    <text x="44" y="242">│   ├── PayloadInspector.php  payload (v2)</text>
+    <text x="44" y="263">│   ├── StateStore.php        estado (v2)</text>
+    <text x="44" y="284">│   ├── Decoy.php             iscas (v4)</text>
+    <text x="44" y="305">│   ├── Slots.php             atraso (v4)</text>
+    <text x="44" y="326">│   ├── GeoResolver.php       origem (v4)</text>
+    <text x="44" y="347">│   └── MapRenderer.php       mapa (v4)</text>
+    <text x="44" y="368">├── bin/</text>
+    <text x="44" y="389">│   └── update-intel.php      cron, todo dia 4h</text>
+    <text x="44" y="410">├── docs/                     documentação</text>
+    <text x="44" y="431">├── data/                     fora do git</text>
+    <text x="44" y="452">│   ├── GeoLite2-City.mmdb</text>
+    <text x="44" y="473">│   ├── tor-exits.txt</text>
+    <text x="44" y="494">│   ├── datacenter-cidrs.txt</text>
+    <text x="44" y="515">│   └── canario.txt</text>
+    <text x="44" y="536">└── var/                      fora do git</text>
+    <text x="44" y="557">    ├── slots</text>
+    <text x="44" y="578">    └── logs/</text>
+  </g>
+  <text x="44" y="640" font-size="13" fill="#4a5568">Só public/ é servido pela web. data/ e var/ ficam fora dela.</text>
+
+  <!-- painel direito: como as peças se conectam -->
+  <rect x="616" y="60" width="560" height="600" rx="10" fill="#f7fafc" stroke="#cbd5e0"/>
+  <text x="640" y="86" font-size="16" font-weight="bold" fill="#1a202c">Como as peças se conectam em produção</text>
+
+  <!-- linha 1: requisição -->
+  <rect x="640" y="110" width="150" height="56" rx="8" fill="#edf2f7" stroke="#4a5568"/>
+  <text x="715" y="133" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">Internet</text>
+  <text x="715" y="151" text-anchor="middle" font-size="12" fill="#4a5568">visitantes e bots</text>
+  <rect x="820" y="110" width="150" height="56" rx="8" fill="#edf2f7" stroke="#4a5568"/>
+  <text x="895" y="133" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">Nginx</text>
+  <text x="895" y="151" text-anchor="middle" font-size="12" fill="#4a5568">TLS e limites</text>
+  <rect x="1000" y="110" width="150" height="56" rx="8" fill="#edf2f7" stroke="#4a5568"/>
+  <text x="1075" y="133" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">PHP-FPM</text>
+  <text x="1075" y="151" text-anchor="middle" font-size="12" fill="#4a5568">workers</text>
+  <line x1="790" y1="138" x2="818" y2="138" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+  <line x1="970" y1="138" x2="998" y2="138" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+
+  <!-- linha 2: firewall e aplicação -->
+  <line x1="1075" y1="166" x2="1075" y2="198" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="1000" y="200" width="150" height="56" rx="8" fill="#ebf8ff" stroke="#2b6cb0"/>
+  <text x="1075" y="223" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">Firewall</text>
+  <text x="1075" y="241" text-anchor="middle" font-size="12" fill="#4a5568">camadas, iscas, origem</text>
+  <line x1="1000" y1="228" x2="972" y2="228" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="820" y="200" width="150" height="56" rx="8" fill="#c6f6d5" stroke="#2f855a"/>
+  <text x="895" y="223" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">Aplicação</text>
+  <text x="895" y="241" text-anchor="middle" font-size="12" fill="#4a5568">controllers e PDO</text>
+
+  <!-- linha 3: estado, painel e atualização -->
+  <line x1="1075" y1="256" x2="1075" y2="298" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="1000" y="300" width="150" height="56" rx="8" fill="#fffaf0" stroke="#b7791f"/>
+  <text x="1075" y="323" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">var/</text>
+  <text x="1075" y="341" text-anchor="middle" font-size="12" fill="#4a5568">estado e logs</text>
+  <line x1="1000" y1="328" x2="972" y2="328" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="820" y="300" width="150" height="56" rx="8" fill="#ebf8ff" stroke="#2b6cb0"/>
+  <text x="895" y="323" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">Dashboard</text>
+  <text x="895" y="341" text-anchor="middle" font-size="12" fill="#4a5568">/_security, só admin</text>
+
+  <rect x="640" y="300" width="150" height="56" rx="8" fill="#fffaf0" stroke="#b7791f"/>
+  <text x="715" y="323" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">cron 04:00</text>
+  <text x="715" y="341" text-anchor="middle" font-size="12" fill="#4a5568">update-intel.php</text>
+  <line x1="715" y1="356" x2="715" y2="398" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="640" y="400" width="150" height="56" rx="8" fill="#fffaf0" stroke="#b7791f"/>
+  <text x="715" y="423" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">data/</text>
+  <text x="715" y="441" text-anchor="middle" font-size="12" fill="#4a5568">listas e canário</text>
+
+  <!-- linha 4: isolamento -->
+  <text x="640" y="468" font-size="13" font-weight="bold" fill="#c53030">Isolamento: só com eventos críticos</text>
+  <rect x="640" y="480" width="150" height="56" rx="8" fill="#fed7d7" stroke="#c53030"/>
+  <text x="715" y="503" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">Eventos críticos</text>
+  <text x="715" y="521" text-anchor="middle" font-size="12" fill="#4a5568">isolar = true</text>
+  <line x1="790" y1="508" x2="818" y2="508" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="820" y="480" width="150" height="56" rx="8" fill="#ffffff" stroke="#4a5568"/>
+  <text x="895" y="503" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a202c">sudo</text>
+  <text x="895" y="521" text-anchor="middle" font-size="12" fill="#4a5568">regra restrita</text>
+  <line x1="970" y1="508" x2="998" y2="508" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+  <rect x="1000" y="480" width="150" height="56" rx="8" fill="#fffaf0" stroke="#b7791f"/>
+  <text x="1075" y="503" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a202c">isolate-server.sh</text>
+  <text x="1075" y="521" text-anchor="middle" font-size="12" fill="#4a5568">root: só IP admin</text>
+
+  <text x="640" y="584" font-size="13" fill="#4a5568">O script fica em /usr/local/sbin. Só o sudoers o chama, e o PHP não isola nada sozinho.</text>
+  <text x="640" y="604" font-size="13" fill="#4a5568">Os blocos azuis são o caminho da requisição; os amarelos são estado e processos de apoio.</text>
+</svg>
