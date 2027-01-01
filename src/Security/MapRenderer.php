@@ -25,8 +25,13 @@ final class MapRenderer
             if (($e['lat'] ?? null) === null || ($e['lon'] ?? null) === null) {
                 continue;
             }
-            $lat   = round((float) $e['lat']);
-            $lon   = round((float) $e['lon']);
+            $latBruta = (float) $e['lat'];
+            $lonBruta = (float) $e['lon'];
+            if ($latBruta < -90 || $latBruta > 90 || $lonBruta < -180 || $lonBruta > 180) {
+                continue; // coordenada impossível não entra no mapa
+            }
+            $lat = round($latBruta) + 0.0; // +0.0 desfaz o -0, que viraria outro grupo
+            $lon = round($lonBruta) + 0.0;
             $chave = $lat . ',' . $lon;
 
             $g = $grupos[$chave] ?? ['lat' => $lat, 'lon' => $lon, 'total' => 0, 'severidade' => 'baixa'];
