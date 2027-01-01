@@ -73,4 +73,4 @@ echo \Security\MapRenderer::svg(\Security\MapRenderer::agregar($eventosDas24h));
 - O mapa não desenha continentes (não há arquivo de contornos). Para ter contornos, adicione um GeoJSON simplificado.
 - Iscas atraem e registram varreduras. Elas não bloqueiam um ataque específico com garantia.
 - Nada disto substitui atualização de software, WAF, backups testados, SSH só com chave e 2FA no painel de hospedagem.
-- O código não foi executado. Rode a suíte PHPUnit antes de colocar em produção.
+- Rode a suíte de testes antes de colocar em produção: `php tests/run.php` (sem dependências, só PHP 8.1+). Ela cobre as iscas, o limite de atrasos, a origem de IP e o mapa — mas não substitui testar no seu servidor, com o seu PHP e a sua configuração.
