@@ -48,7 +48,7 @@ final class Decoy
             return false;
         }
 
-        ($this->registrar)($tipo, [
+        $this->registrarSeguro($tipo, [
             'ip'         => $ip,
             'metodo'     => $metodo,
             'caminho'    => $caminho,
@@ -78,7 +78,7 @@ final class Decoy
         $senha       = self::campo($post, ['pwd', 'password', 'pass']);
         $usouCanario = $senha !== '' && hash_equals($this->canario, $senha);
 
-        ($this->registrar)('login-isca', [
+        $this->registrarSeguro('login-isca', [
             'ip'            => $ip,
             'caminho'       => $caminho,
             'usuario'       => substr($usuario, 0, 80),
@@ -87,6 +87,15 @@ final class Decoy
             'severidade'    => $usouCanario ? 'alta' : 'baixa',
             'isolar'        => false,
         ]);
+    }
+
+    /** Falha no registro (disco cheio, banco fora) não pode derrubar a resposta da isca. */
+    private function registrarSeguro(string $tipo, array $dados): void
+    {
+        try {
+            ($this->registrar)($tipo, $dados);
+        } catch (\Throwable) {
+        }
     }
 
     private function atrasar(): void
@@ -112,7 +121,7 @@ final class Decoy
 
     private function arquivo(string $caminho): string
     {
-        $c = $this->canario;
+        $c = str_replace(['\\', "'"], ['\\\\', "\\'"], $this->canario);
 
         return match ($caminho) {
             '/.env', '/.env.local' => "APP_ENV=production\nAPP_DEBUG=false\nDB_HOST=10.0.4.12\nDB_USER=app_user\nDB_PASSWORD={$c}\n",
