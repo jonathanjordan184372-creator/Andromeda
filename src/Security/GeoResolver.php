@@ -28,9 +28,21 @@ final class GeoResolver
         private array $datacenterCidrs = [],
     ) {
         if ($mmdbPath !== null && is_readable($mmdbPath) && class_exists(\GeoIp2\Database\Reader::class)) {
-            $this->leitor = new \GeoIp2\Database\Reader($mmdbPath);
+            try {
+                $this->leitor = new \GeoIp2\Database\Reader($mmdbPath);
+            } catch (\Throwable) {
+                // Base corrompida/inválida não pode derrubar o firewall inteiro.
+                $this->leitor = null;
+            }
         }
-        $this->tor = array_fill_keys(array_filter($torExits), true);
+        // Normaliza os IPs (ex.: IPv6 com zeros à esquerda) para a busca casar.
+        $this->tor = [];
+        foreach ($torExits as $exit) {
+            $normalizado = self::normalizarIp(trim($exit));
+            if ($normalizado !== null) {
+                $this->tor[$normalizado] = true;
+            }
+        }
     }
 
     /** @return array{country: string, city: string, lat: ?float, lon: ?float, origem: string} */
@@ -55,12 +67,17 @@ final class GeoResolver
             }
         }
 
+        $ipNormalizado = self::normalizarIp($ip);
         $geo['origem'] = match (true) {
-            isset($this->tor[$ip])                       => 'tor',
+            $ipNormalizado !== null && isset($this->tor[$ipNormalizado]) => 'tor',
             $this->contem($ip, $this->datacenterCidrs)   => 'datacenter',
             default                                      => 'outro',
         };
 
+        // Teto simples: em processo longo, o cache não cresce sem limite.
+        if (count($this->cache) >= 1024) {
+            $this->cache = [];
+        }
         return $this->cache[$ip] = $geo;
     }
 
@@ -82,7 +99,11 @@ final class GeoResolver
                 continue;
             }
 
-            $bits = $bits === null ? strlen($bin) * 8 : (int) $bits;
+            // Sem isto, "10.0.0.0/abc" viraria /0 e casaria com todo IPv4.
+            if ($bits !== null && !ctype_digit(trim($bits))) {
+                continue;
+            }
+            $bits = $bits === null ? strlen($bin) * 8 : (int) trim($bits);
             if ($bits < 0 || $bits > strlen($bin) * 8) {
                 continue;
             }
@@ -103,5 +124,15 @@ final class GeoResolver
         }
 
         return false;
+    }
+
+    private static function normalizarIp(string $ip): ?string
+    {
+        $bin = @inet_pton($ip);
+        if ($bin === false) {
+            return null;
+        }
+        $normalizado = inet_ntop(strlen($bin) === 4 ? AF_INET : AF_INET6, $bin);
+        return $normalizado === false ? null : $normalizado;
     }
 }
