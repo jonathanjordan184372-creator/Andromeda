@@ -8,6 +8,12 @@ declare(strict_types=1);
  * Só o CLI precisa de allow_url_fopen; o php.ini do site continua com ele desligado.
  */
 
+// Só pela linha de comando: se bin/ cair dentro da raiz web, ninguém dispara isto pelo navegador.
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit;
+}
+
 $dados = dirname(__DIR__) . '/data';
 $ctx   = stream_context_create(['http' => ['timeout' => 20, 'user_agent' => 'firewall-intel/4']]);
 $bruto = @file_get_contents('https://check.torproject.org/torbulkexitlist', false, $ctx);
@@ -31,7 +37,18 @@ if (count($ips) < 100) {
     exit(1);
 }
 
-$tmp = "$dados/tor-exits.tmp";
-file_put_contents($tmp, implode("\n", array_unique($ips)) . "\n", LOCK_EX);
-rename($tmp, "$dados/tor-exits.txt"); // troca atômica
+$ips = array_values(array_unique($ips));
+$tmp = @tempnam($dados, 'tor-exits-');
+if ($tmp === false || file_put_contents($tmp, implode("\n", $ips) . "\n", LOCK_EX) === false) {
+    fwrite(STDERR, "Não consegui escrever em $dados; mantendo a lista anterior.\n");
+    if ($tmp !== false) {
+        @unlink($tmp);
+    }
+    exit(1);
+}
+if (!@rename($tmp, "$dados/tor-exits.txt")) { // troca atômica
+    fwrite(STDERR, "Não consegui substituir a lista; mantendo a anterior.\n");
+    @unlink($tmp);
+    exit(1);
+}
 echo count($ips), " saídas do Tor atualizadas\n";
